@@ -47,11 +47,20 @@ export default function CartScreen() {
       )}
 
       <Text style={styles.total}>Total: ₱{total}</Text>
+      <Text style={styles.itemCount}>
+  Total Items: {cart.length}
+</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+    itemCount: {
+  fontSize: 16,
+  color: '#777',
+  marginTop: 10,
+  textAlign: 'right'
+},
   container: {
     flex: 1,
     backgroundColor: '#F5F5F5',
