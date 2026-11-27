@@ -19,22 +19,9 @@ export default function ShopScreen() {
     { id: '3', name: 'Gift Box', price: 200 }
   ];
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Our Shop</Text>
-      <Text style={styles.subtitle}>Choose your products</Text>
+  const handleAdd = (product) => {
+    if (loading) return;
 
-      {products.map((product) => (
-        <View style={styles.product} key={product.id}>
-          <View>
-            <Text style={styles.productName}>{product.name}</Text>
-            <Text style={styles.price}>₱{product.price}</Text>
-          </View>
-
-          <TouchableOpacity
-  style={styles.button}
-  disabled={loading}
-  onPress={() => {
     setLoading(true);
 
     setTimeout(() => {
@@ -42,12 +29,38 @@ export default function ShopScreen() {
       setLoading(false);
       Alert.alert('Added!', 'Product added to cart.');
     }, 1000);
-  }}
->
-  <Text style={styles.buttonText}>
-    {loading ? 'Saving...' : 'Add'}
-  </Text>
-</TouchableOpacity>
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Our Shop</Text>
+      <Text style={styles.subtitle}>Choose your products</Text>
+
+      {loading && (
+        <Text style={styles.loadingText}>Saving...</Text>
+      )}
+
+      {products.map((product) => (
+        <View style={styles.product} key={product.id}>
+          <View>
+            <Text style={styles.productName}>
+              {product.name}
+            </Text>
+
+            <Text style={styles.price}>
+              ₱{product.price}
+            </Text>
+          </View>
+
+          <TouchableOpacity
+            style={styles.button}
+            disabled={loading}
+            onPress={() => handleAdd(product)}
+          >
+            <Text style={styles.buttonText}>
+              {loading ? 'Saving...' : 'Add'}
+            </Text>
+          </TouchableOpacity>
         </View>
       ))}
     </View>
@@ -68,6 +81,11 @@ const styles = StyleSheet.create({
   subtitle: {
     color: '#777',
     marginBottom: 20
+  },
+  loadingText: {
+    color: '#344B3A',
+    fontWeight: 'bold',
+    marginBottom: 15
   },
   product: {
     backgroundColor: 'white',
